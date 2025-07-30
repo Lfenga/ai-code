@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import {healthCheck} from "@/api/healthCheck.ts";
 import BasicLayout from "@/layouts/BasicLayout.vue";
+import {useLoginUserStore} from "@/stores/loginUser.ts";
 
 
-healthCheck().then((res) => {
-  console.log(res)
-})
+const loginUserStore = useLoginUserStore()
+loginUserStore.fetchLoginUser()
 </script>
 
 <template>
