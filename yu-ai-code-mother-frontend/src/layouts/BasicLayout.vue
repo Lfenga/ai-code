@@ -12,9 +12,8 @@
 </template>
 
 <script setup lang="ts">
-
-import GlobalHeader from "@/components/GlobalHeader.vue";
-import GlobalFooter from "@/components/GlobalFooter.vue";
+import GlobalHeader from '@/components/GlobalHeader.vue'
+import GlobalFooter from '@/components/GlobalFooter.vue'
 </script>
 
 <style scoped>
@@ -23,8 +22,9 @@ import GlobalFooter from "@/components/GlobalFooter.vue";
 }
 
 .main-content {
-  padding: 24px;
-  background: white;
-  margin: 16px auto 56px;
+  width: 100%;
+  padding: 0;
+  background: none;
+  margin: 0;
 }
 </style>

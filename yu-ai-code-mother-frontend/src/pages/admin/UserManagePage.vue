@@ -14,18 +14,12 @@
     </a-form>
     <a-divider />
     <!-- 表格 -->
-  </div>
-
-  <a-table :columns="columns" :data-source="data" :pagination="pagination" @change="doTableChange">
-        <template #headerCell="{ column }">
-            <template v-if="column.key === 'name'">
-        <span>
-          <smile-outlined />
-          Name
-        </span>
-            </template>
-        </template>
-
+    <a-table
+      :columns="columns"
+      :data-source="data"
+      :pagination="pagination"
+      @change="doTableChange"
+    >
       <template #bodyCell="{ column, record }">
         <template v-if="column.dataIndex === 'userAvatar'">
           <a-image :src="record.userAvatar" :width="120" />
@@ -45,15 +39,14 @@
           <a-button danger @click="doDelete(record.id)">删除</a-button>
         </template>
       </template>
-
     </a-table>
+  </div>
 </template>
 <script lang="ts" setup>
-import { SmileOutlined, DownOutlined } from '@ant-design/icons-vue';
-import {computed, onMounted, reactive, ref} from "vue";
-import {message} from "ant-design-vue";
-import {deleteUser, listUserVoByPage} from "@/api/userController.ts";
-import dayjs from "dayjs";
+import { computed, onMounted, reactive, ref } from 'vue'
+import { deleteUser, listUserVoByPage } from '@/api/userController.ts'
+import { message } from 'ant-design-vue'
+import dayjs from 'dayjs'
 
 const columns = [
   {
@@ -90,34 +83,15 @@ const columns = [
   },
 ]
 
-// 数据
+// 展示的数据
 const data = ref<API.UserVO[]>([])
 const total = ref(0)
-
-// 分页参数
-const pagination = computed(() => {
-  return {
-    current: searchParams.pageNum ?? 1,
-    pageSize: searchParams.pageSize ?? 10,
-    total: total.value,
-    showSizeChanger: true,
-    showTotal: (total: number) => `共 ${total} 条`,
-  }
-})
 
 // 搜索条件
 const searchParams = reactive<API.UserQueryRequest>({
   pageNum: 1,
   pageSize: 10,
 })
-
-// 表格变化处理
-const doTableChange = (page: any) => {
-  searchParams.pageNum = page.current
-  searchParams.pageSize = page.pageSize
-  fetchData()
-}
-
 
 // 获取数据
 const fetchData = async () => {
@@ -132,7 +106,25 @@ const fetchData = async () => {
   }
 }
 
-// 获取数据
+// 分页参数
+const pagination = computed(() => {
+  return {
+    current: searchParams.pageNum ?? 1,
+    pageSize: searchParams.pageSize ?? 10,
+    total: total.value,
+    showSizeChanger: true,
+    showTotal: (total: number) => `共 ${total} 条`,
+  }
+})
+
+// 表格分页变化时的操作
+const doTableChange = (page: { current: number; pageSize: number }) => {
+  searchParams.pageNum = page.current
+  searchParams.pageSize = page.pageSize
+  fetchData()
+}
+
+// 搜索数据
 const doSearch = () => {
   // 重置页码
   searchParams.pageNum = 1
@@ -158,10 +150,12 @@ const doDelete = async (id: string) => {
 onMounted(() => {
   fetchData()
 })
-
 </script>
+
 <style scoped>
 #userManagePage {
-  width: 1500px;
+  padding: 24px;
+  background: white;
+  margin-top: 16px;
 }
 </style>
