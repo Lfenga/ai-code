@@ -39,6 +39,7 @@ public class AiCodeGeneratorServiceFactory {
 
     @Resource
     private ChatHistoryService chatHistoryService;
+
     /**
      * AI 服务实例缓存
      * 缓存策略：
