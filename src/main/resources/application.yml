@@ -14,8 +14,9 @@ spring:
     redis:
       host: localhost
       port: 6379
+      database: 0
       password:
-      ttl : 3600
+      ttl : 3600  #缓存的过期时间
   # session 配置
   session:
     store-type: redis
