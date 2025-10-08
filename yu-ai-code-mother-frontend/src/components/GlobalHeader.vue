@@ -84,8 +84,8 @@ const originItems = [
   },
   {
     key: 'others',
-    label: h('a', { href: 'https://www.codefather.cn', target: '_blank' }, '编程导航'),
-    title: '编程导航',
+    label: h('a', { href: 'https://gitee.com/lfenga', target: '_blank' }, '联系我'),
+    title: 'gitee',
   },
 ]
 
