@@ -1,4 +1,4 @@
-package com.yupi.yuaicodemother.controller;
+package com.yupi.yuaicodeuser.controller;
 
 import cn.hutool.core.bean.BeanUtil;
 import com.mybatisflex.core.paginate.Page;
@@ -19,7 +19,8 @@ import com.yupi.yuaicodemother.model.entity.App;
 import com.yupi.yuaicodemother.model.vo.app.AppVO;
 import com.yupi.yuaicodemother.model.vo.user.LoginUserVO;
 import com.yupi.yuaicodemother.model.vo.user.UserVO;
-import com.yupi.yuaicodemother.service.AppService;
+
+import com.yupi.yuaicodeuser.service.UserService;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -31,7 +32,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.beans.factory.annotation.Autowired;
 import com.yupi.yuaicodemother.model.entity.User;
-import com.yupi.yuaicodemother.service.UserService;
+
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDateTime;

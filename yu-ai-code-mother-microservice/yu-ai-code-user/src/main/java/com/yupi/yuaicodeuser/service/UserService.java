@@ -1,4 +1,4 @@
-package com.yupi.yuaicodemother.service;
+package com.yupi.yuaicodeuser.service;
 
 import com.mybatisflex.core.query.QueryWrapper;
 import com.mybatisflex.core.service.IService;

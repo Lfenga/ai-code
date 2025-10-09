@@ -1,4 +1,4 @@
-package com.yupi.yuaicodemother.service.impl;
+package com.yupi.yuaicodeuser.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
@@ -9,11 +9,13 @@ import com.yupi.yuaicodemother.exception.BusinessException;
 import com.yupi.yuaicodemother.exception.ErrorCode;
 import com.yupi.yuaicodemother.model.dto.user.UserQueryRequest;
 import com.yupi.yuaicodemother.model.entity.User;
-import com.yupi.yuaicodemother.mapper.UserMapper;
+
 import com.yupi.yuaicodemother.model.enums.UserRoleEnum;
 import com.yupi.yuaicodemother.model.vo.user.LoginUserVO;
 import com.yupi.yuaicodemother.model.vo.user.UserVO;
-import com.yupi.yuaicodemother.service.UserService;
+
+import com.yupi.yuaicodeuser.mapper.UserMapper;
+import com.yupi.yuaicodeuser.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
@@ -30,7 +32,7 @@ import static com.yupi.yuaicodemother.constant.UserConstant.USER_LOGIN_STATE;
  * @author LQY
  */
 @Service
-public class UserServiceImpl extends ServiceImpl<UserMapper, User>  implements UserService{
+public class UserServiceImpl extends ServiceImpl<UserMapper, User>  implements UserService {
 
     @Override
     public long userRegister(String userAccount, String userPassword, String checkPassword) {
